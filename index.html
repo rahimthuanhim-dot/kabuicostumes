@@ -65,11 +65,51 @@
       body {
         background-color: #FDF0EE;
         background-image: url("assets/Kabui%20costume%20background.jpg");
-        background-position: calc(50% + var(--background-offset-x, 0px)) calc(50% + var(--background-offset-y, 0px));
+        background-position: 50% 50%;
         background-size: 100% auto;
         background-attachment: fixed;
         background-repeat: no-repeat;
-        transition: background-position 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .mobile-costume-collage {
+        display: none;
+      }
+
+      @media (max-width: 639px) {
+        body {
+          background-position: 50% 4.5rem;
+          background-size: 100% auto;
+          isolation: isolate;
+        }
+
+        #top {
+          min-height: 195.2vw;
+        }
+
+        .mobile-costume-collage {
+          position: fixed;
+          top: calc(4.5rem + 56.25vw);
+          inset-inline: 0;
+          display: grid;
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          z-index: -1;
+          pointer-events: none;
+        }
+
+        .mobile-costume-collage img {
+          display: block;
+          width: 100%;
+          aspect-ratio: 3 / 5;
+          object-fit: cover;
+        }
+
+        .mobile-costume-collage img:nth-child(-n + 3) {
+          grid-column: span 2;
+        }
+
+        .mobile-costume-collage img:nth-child(n + 4) {
+          grid-column: span 3;
+        }
       }
 
       header {
@@ -163,11 +203,6 @@
         outline-offset: 3px;
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        body {
-          transition: none;
-        }
-      }
     </style>
   </head>
   <body class="font-body text-ink antialiased">
@@ -184,7 +219,15 @@
     </header>
 
     <main id="main">
-      <section id="top" class="min-h-[65vh]"></section>
+      <section id="top" class="min-h-[65vh]">
+        <div class="mobile-costume-collage" aria-hidden="true">
+          <img src="assets/Screenshot%202026-10-30%20190757.png" alt="">
+          <img src="assets/Screenshot%202026-10-30%20185751.png" alt="">
+          <img src="assets/mobile-background-man.png" alt="">
+          <img src="assets/Screenshot%202026-10-30%20190438.png" alt="">
+          <img src="assets/Screenshot%202026-10-30%20185557.png" alt="">
+        </div>
+      </section>
 
       <section aria-label="Rental information" class="border-y border-copper/60 bg-paper">
         <div class="mx-auto grid max-w-7xl divide-y divide-copper/50 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
