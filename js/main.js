@@ -185,4 +185,39 @@
     }
     window.location.assign(whatsappUrl);
   });
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let motionFrame = 0;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    function moveBackground(event) {
+      offsetX = (event.clientX / window.innerWidth - 0.5) * 10;
+      offsetY = (event.clientY / window.innerHeight - 0.5) * 10;
+      if (motionFrame) return;
+
+      motionFrame = window.requestAnimationFrame(() => {
+        document.body.style.setProperty("--background-offset-x", `${offsetX.toFixed(1)}px`);
+        document.body.style.setProperty("--background-offset-y", `${offsetY.toFixed(1)}px`);
+        motionFrame = 0;
+      });
+    }
+
+    function resetBackgroundPosition() {
+      if (motionFrame) {
+        window.cancelAnimationFrame(motionFrame);
+        motionFrame = 0;
+      }
+      document.body.style.setProperty("--background-offset-x", "0px");
+      document.body.style.setProperty("--background-offset-y", "0px");
+    }
+
+    window.addEventListener("pointermove", moveBackground, { passive: true });
+    window.addEventListener("pointerdown", moveBackground, { passive: true });
+    window.addEventListener("pointerleave", resetBackgroundPosition);
+    window.addEventListener("pointerup", (event) => {
+      if (event.pointerType === "touch") resetBackgroundPosition();
+    });
+    window.addEventListener("pointercancel", resetBackgroundPosition);
+  }
 })();

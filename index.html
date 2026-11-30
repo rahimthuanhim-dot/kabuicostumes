@@ -64,6 +64,12 @@
     <style>
       body {
         background-color: #FDF0EE;
+        background-image: url("assets/Kabui%20costume%20background.jpg");
+        background-position: calc(50% + var(--background-offset-x, 0px)) calc(50% + var(--background-offset-y, 0px));
+        background-size: 100% auto;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        transition: background-position 1.5s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       header {
@@ -144,33 +150,27 @@
         }
       }
 
-      #top {
-        background-image: url("assets/kb%20back.png");
-        background-position: center;
-        background-size: cover;
-        background-repeat: no-repeat;
-      }
-
-      #top > div > div:first-child {
-        border: 1px solid rgba(255, 255, 255, 0.55);
-        background: rgba(59, 45, 49, 0.4);
-        box-shadow: 0 12px 34px rgba(59, 45, 49, 0.12);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-      }
-
       footer {
         border-top-color: rgba(185, 132, 112, 0.5);
-        background: #FFFAF8;
+        background: rgba(255, 250, 248, 0.66);
+        box-shadow: 0 -8px 28px rgba(59, 45, 49, 0.08);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
       }
 
       :focus-visible {
         outline: 3px solid #9A4158;
         outline-offset: 3px;
       }
+
+      @media (prefers-reduced-motion: reduce) {
+        body {
+          transition: none;
+        }
+      }
     </style>
   </head>
-  <body class="bg-paper font-body text-ink antialiased">
+  <body class="font-body text-ink antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white">Skip to content</a>
 
     <header class="sticky top-0 z-50 border-b border-copper/50">
@@ -184,16 +184,7 @@
     </header>
 
     <main id="main">
-      <section id="top" class="bg-blush">
-        <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-1 lg:justify-items-center lg:gap-16 lg:py-20">
-          <div class="max-w-2xl rounded-3xl border border-white/40 bg-ink/35 p-5 text-white/90 backdrop-blur-md sm:p-8">
-            <p class="text-xs font-bold uppercase tracking-[0.18em] text-white/75">Kabui Costume Rental Imphal, Manipur</p>
-            <h1 class="mt-4 font-heading text-5xl font-semibold leading-[0.98] tracking-tight text-paper sm:text-6xl lg:text-6xl xl:text-7xl">Traditional Rongmei attire, to rent or buy in Imphal.</h1>
-            <p class="mt-5 max-w-xl text-base leading-7 text-white/90 sm:text-lg">Find a traditional set for your special occasion.</p>
-            <a href="https://wa.me/918259090135" target="_blank" rel="noopener noreferrer" class="mt-7 inline-flex min-h-12 items-center justify-center rounded-full bg-rose-dark px-6 py-3 text-sm font-bold text-white hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-dark">Ask us on WhatsApp</a>
-          </div>
-        </div>
-      </section>
+      <section id="top" class="min-h-[65vh]"></section>
 
       <section aria-label="Rental information" class="border-y border-copper/60 bg-paper">
         <div class="mx-auto grid max-w-7xl divide-y divide-copper/50 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
@@ -203,7 +194,7 @@
         </div>
       </section>
 
-      <section id="catalog" aria-label="Costume catalog" class="min-h-48 bg-paper px-5 py-16 sm:px-8 sm:py-24">
+      <section id="catalog" aria-label="Costume catalog" class="min-h-48 px-5 py-16 sm:px-8 sm:py-24">
         <div class="mx-auto max-w-7xl">
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-rose-dark">The collection</p>
           <h2 class="mt-2 font-heading text-4xl font-semibold sm:text-5xl">Our costumes</h2>
@@ -212,7 +203,7 @@
         </div>
       </section>
 
-      <section id="booking-steps" class="border-t border-copper/50 bg-paper px-5 py-16 sm:px-8 sm:py-20">
+      <section id="booking-steps" class="border-t border-copper/50 px-5 py-16 sm:px-8 sm:py-20">
         <div class="mx-auto max-w-7xl">
           <p class="text-xs font-bold uppercase tracking-[0.18em] text-rose-dark">The booking process</p>
           <h2 class="mt-2 font-heading text-4xl font-semibold sm:text-5xl">How booking works</h2>
@@ -245,7 +236,7 @@
         </div>
       </section>
 
-      <section id="booking-requirements" class="bg-blush px-5 py-16 sm:px-8 sm:py-20">
+      <section id="booking-requirements" class="px-5 py-16 sm:px-8 sm:py-20">
         <div class="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 sm:gap-12">
           <div>
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-rose-dark">Rental requests</p>
@@ -263,7 +254,7 @@
         </div>
       </section>
 
-      <section id="booking" class="border-t border-copper/50 bg-blush px-5 py-16 sm:px-8 sm:py-20">
+      <section id="booking" class="border-t border-copper/50 px-5 py-16 sm:px-8 sm:py-20">
         <div class="mx-auto grid min-w-0 max-w-7xl grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-16">
           <div class="min-w-0">
             <p class="text-xs font-bold uppercase tracking-[0.18em] text-rose-dark">WhatsApp request</p>
@@ -313,7 +304,7 @@
         </div>
       </section>
 
-      <section id="wear-with-respect" class="border-t border-copper/50 bg-paper px-5 py-14 sm:px-8 sm:py-16">
+      <section id="wear-with-respect" class="border-t border-copper/50 px-5 py-14 sm:px-8 sm:py-16">
         <div class="mx-auto max-w-4xl">
           <p class="text-center text-xs font-bold uppercase tracking-[0.18em] text-rose-dark">A note on tradition</p>
           <h2 class="mt-2 text-center font-heading text-4xl font-semibold sm:text-5xl">Wear it with respect</h2>
@@ -367,7 +358,7 @@
       </section>
     </main>
 
-    <footer class="border-t border-copper/50 bg-paper text-ink">
+    <footer class="border-t border-copper/50 text-ink">
       <div class="mx-auto flex max-w-7xl flex-col gap-5 px-5 py-9 sm:flex-row sm:items-end sm:justify-between sm:px-8">
         <div>
           <p class="font-heading text-3xl font-semibold">Kabui Costume Rental</p>
