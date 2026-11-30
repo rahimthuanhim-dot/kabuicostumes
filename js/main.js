@@ -7,7 +7,9 @@
   const products = window.KABUI_PRODUCTS;
   const productGrid = document.getElementById("product-grid");
   const bookingForm = document.getElementById("booking-form");
+  const requestTypeSelect = document.getElementById("booking-type");
   const productSelect = document.getElementById("booking-product");
+  const dateField = document.getElementById("booking-date-field");
   const dateInput = document.getElementById("booking-date");
   const bookingStatus = document.getElementById("booking-status");
   const catalogStatus = document.getElementById("catalog-status");
@@ -15,7 +17,7 @@
   const heroFallback = document.querySelector("[data-hero-fallback]");
   const logo = document.querySelector("header img");
 
-  if (!Array.isArray(products) || !productGrid || !bookingForm || !productSelect || !dateInput || !bookingStatus || !catalogStatus) {
+  if (!Array.isArray(products) || !productGrid || !bookingForm || !requestTypeSelect || !productSelect || !dateField || !dateInput || !bookingStatus || !catalogStatus) {
     throw new Error("The page could not be initialized: product data or a required catalog or booking element is missing.");
   }
 
@@ -79,7 +81,7 @@
       action = document.createElement("a");
       action.className = "mt-3 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#7F3347] px-3 py-3 text-center text-sm font-bold text-white hover:bg-[#68283B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7F3347]";
       action.textContent = "Ask on WhatsApp";
-      action.href = `${WHATSAPP_URL}?text=${encodeURIComponent(`Hello, I’d like to ask for the price of the ${product.name}.`)}`;
+      action.href = `${WHATSAPP_URL}?text=${encodeURIComponent(`Hello! I’m interested in the ${product.name}. Could you share the rental and purchase prices and current availability?`)}`;
       action.target = "_blank";
       action.rel = "noopener noreferrer";
     } else {
@@ -94,6 +96,16 @@
     productGrid.append(card);
   });
   catalogStatus.textContent = `${products.length} collection items available to browse.`;
+
+  function updateRentalDateField() {
+    const isRental = requestTypeSelect.value === "rent";
+    dateField.hidden = !isRental;
+    dateInput.required = isRental;
+    if (!isRental) dateInput.value = "";
+  }
+
+  requestTypeSelect.addEventListener("change", updateRentalDateField);
+  updateRentalDateField();
 
   const today = new Date();
   dateInput.min = [
@@ -121,9 +133,15 @@
     if (!bookingForm.reportValidity()) return;
 
     const formData = new FormData(bookingForm);
+    const requestType = String(formData.get("requestType"));
+    if (requestType !== "rent" && requestType !== "buy") {
+      bookingStatus.textContent = "Please choose whether you want to rent or buy.";
+      return;
+    }
+
     const product = products.find((item) => item.id === formData.get("product"));
     if (!product || !product.available) {
-      bookingStatus.textContent = "Please choose a set that is currently available.";
+      bookingStatus.textContent = "Please choose an item that is currently available.";
       return;
     }
 
@@ -131,19 +149,22 @@
       reference: createReference(),
       name: String(formData.get("name")).trim(),
       instagram: String(formData.get("instagram")).trim(),
+      requestType,
       productId: product.id,
       productName: product.name,
-      date: String(formData.get("date")),
+      date: requestType === "rent" ? String(formData.get("date")) : "",
       mayTag: formData.get("photoTag") === "on"
     };
     const message = [
-      "Kabui Costume Rental booking request",
+      "Kabui Costume Rental request",
       `Reference: ${request.reference}`,
+      `Request type: ${request.requestType === "rent" ? "Rental" : "Purchase"}`,
       `Name: ${request.name}`,
       `Instagram ID: ${request.instagram || "Not provided"}`,
-      `Set: ${request.productName}`,
-      `Date needed: ${request.date}`,
-      `You may tag me when you share photos: ${request.mayTag ? "Yes" : "No"}`
+      `Item: ${request.productName}`,
+      ...(request.date ? [`Rental date needed: ${request.date}`] : []),
+      `You may tag me when you share photos: ${request.mayTag ? "Yes" : "No"}`,
+      "Please confirm current availability and total price before I make any payment."
     ].join("\n");
 
     const whatsappUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;

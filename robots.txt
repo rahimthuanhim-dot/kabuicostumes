@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.kabuicostumes.example/sitemap.xml
+Sitemap: https://kabuicostumes.vercel.app/sitemap.xml
