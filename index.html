@@ -113,13 +113,18 @@
       }
 
       header {
-        background: rgba(253, 240, 238, 0.72);
+        background: rgba(253, 240, 238, 0.5);
         box-shadow: 0 4px 20px rgba(59, 45, 49, 0.08);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(10px) saturate(145%);
+        -webkit-backdrop-filter: blur(10px) saturate(145%);
       }
 
-      [aria-label="Rental information"] > div,
+      [aria-label="Rental information"] {
+        background: rgba(255, 250, 248, 0.3);
+        backdrop-filter: blur(16px) saturate(145%);
+        -webkit-backdrop-filter: blur(16px) saturate(145%);
+      }
+
       #catalog > div,
       #booking-steps > div,
       #booking-requirements > div,
@@ -127,14 +132,15 @@
       #wear-with-respect > div {
         border: 1px solid rgba(255, 255, 255, 0.72);
         border-radius: 1.5rem;
-        background: rgba(255, 250, 248, 0.66);
-        box-shadow: 0 8px 28px rgba(59, 45, 49, 0.08);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        background: rgba(255, 250, 248, 0.3);
+        box-shadow: 0 8px 28px rgba(59, 45, 49, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(16px) saturate(145%);
+        -webkit-backdrop-filter: blur(16px) saturate(145%);
       }
 
       [aria-label="Rental information"] > div {
         padding-inline: 1rem;
+        background: transparent;
       }
 
       #catalog > div,
@@ -148,28 +154,28 @@
       #product-grid > article {
         border: 1px solid rgba(185, 132, 112, 0.38);
         border-radius: 1.25rem;
-        background: rgba(255, 250, 248, 0.62);
+        background: rgba(255, 250, 248, 0.24);
         padding: 0.75rem;
-        box-shadow: 0 6px 20px rgba(59, 45, 49, 0.06);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 6px 20px rgba(59, 45, 49, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(12px) saturate(145%);
+        -webkit-backdrop-filter: blur(12px) saturate(145%);
       }
 
       #booking-form {
         border: 1px solid rgba(185, 132, 112, 0.4);
         border-radius: 1.25rem;
-        background: rgba(255, 250, 248, 0.72);
+        background: rgba(255, 250, 248, 0.38);
         padding: 1.25rem;
-        box-shadow: 0 8px 24px rgba(59, 45, 49, 0.07);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        box-shadow: 0 8px 24px rgba(59, 45, 49, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(14px) saturate(145%);
+        -webkit-backdrop-filter: blur(14px) saturate(145%);
       }
 
       #booking-form input,
       #booking-form select {
         width: 100%;
         min-width: 0;
-        background-color: rgba(255, 250, 248, 0.82);
+        background-color: rgba(255, 250, 248, 0.9);
       }
 
       @media (min-width: 640px) {
@@ -192,10 +198,10 @@
 
       footer {
         border-top-color: rgba(185, 132, 112, 0.5);
-        background: rgba(255, 250, 248, 0.66);
-        box-shadow: 0 -8px 28px rgba(59, 45, 49, 0.08);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        background: rgba(255, 250, 248, 0.34);
+        box-shadow: 0 -8px 28px rgba(59, 45, 49, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(16px) saturate(145%);
+        -webkit-backdrop-filter: blur(16px) saturate(145%);
       }
 
       :focus-visible {
